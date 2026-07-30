@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Pedido Especial ❤️</title>
+    <style>
+        /* --- ESTILO (CSS) --- */
+        body {
+            /* Fundo rosa fofo */
+            background-color: #ffeef2; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Impede barras de rolagem */
+        }
+
+        .container {
+            /* Cartão central branco e fofo */
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2); /* Sombra rosa suave */
+            text-align: center;
+            border: 2px solid #ffb6c1; /* Borda rosa claro */
+            position: relative; /* Necessário para posicionar o botão Não */
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff69b4; /* Título rosa forte */
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .botoes-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 50px; /* Garante espaço para o botão Não fugir */
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px; /* Botões arredondados e fofos */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Transições suaves */
+            font-weight: bold;
+        }
+
+        /* Botão Sim - Rosa */
+        #btnSim {
+            background-color: #ff69b4;
+            color: white;
+        }
+
+        #btnSim:hover {
+            background-color: #ff8dc7;
+            transform: scale(1.05); /* Pequeno efeito de zoom */
+        }
+
+        /* Botão Não - Cinza Fofo */
+        #btnNao {
+            background-color: #d3d3d3;
+            color: #555;
+            position: relative; /* Importante para a função de fugir */
+        }
+
+        /* Classe para o Botão Não que está "fugindo" */
+        #btnNao.fugindo {
+            position: fixed; /* Fixa na tela para fugir do container */
+            z-index: 1000;
+        }
+
+        /* Estilo para a mensagem final de "Eu te amo" */
+        .mensagem-amor {
+            color: #ff1493;
+            font-size: 1.8em;
+            margin-top: 20px;
+            display: none; /* Escondida inicialmente */
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Animação para aparecer a mensagem final */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="pergunta">Você me ama?</h1>
+        
+        <div class="botoes-container">
+            <button id="btnSim" onclick="responderSim()">Sim</button>
+            <button id="btnNao" onmouseover="fugir()">Não</button>
+        </div>
+
+        <div id="mensagemAmor" class="mensagem-amor">
+            Uau! Eu sabia! ❤️<br>
+            Também te amo muito! ✨
+        </div>
+    </div>
+
+    <script>
+        const btnSim = document.getElementById("btnSim");
+        const btnNao = document.getElementById("btnNao");
+        const pergunta = document.getElementById("pergunta");
+        const mensagemAmor = document.getElementById("mensagemAmor");
+
+        // Função para quando a pessoa CLICA no SIM
+        function responderSim() {
+            // 1. Muda o texto do botão Sim para "Claro que não, eu te odeio!"
+            btnSim.textContent = "Claro que não, eu te odeio!";
+            // 2. Muda a cor para vermelho para "combinar" com a "surpresa"
+            btnSim.style.backgroundColor = "#ff4d4d";
+            btnSim.style.color = "white";
+
+            // 3. Esconde o botão Não
+            btnNao.style.display = "none";
+
+            // 4. Mostra a mensagem verdadeira e romântica (depois de uma pequena surpresa)
+            pergunta.style.display = "none"; // Esconde a pergunta original
+            
+            // Pequeno delay para a pessoa ler a surpresa do botão Sim antes de ver o final fofo
+            setTimeout(() => {
+                mensagemAmor.style.display = "block";
+            }, 1000); // 1 segundo de delay
+        }
+
+        // Função para o botão NÃO fugir quando o mouse passar por cima
+        function fugir() {
+            // Adiciona a classe que muda a posição para 'fixed'
+            btnNao.classList.add("fugindo");
+
+            // Calcula novas posições aleatórias dentro da tela
+            // Tiramos 50px para garantir que ele não fique muito na borda
+            const novaX = Math.random() * (window.innerWidth - btnNao.offsetWidth - 50);
+            const novaY = Math.random() * (window.innerHeight - btnNao.offsetHeight - 50);
+
+            // Aplica as novas posições
+            btnNao.style.left = novaX + "px";
+            btnNao.style.top = novaY + "px";
+        }
+    </script>
+
+</body>
+</html>
